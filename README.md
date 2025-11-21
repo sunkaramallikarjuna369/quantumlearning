@@ -589,6 +589,44 @@ result = task.result()
 
 ## Troubleshooting
 
+### Windows-Specific Issues
+
+#### Issue: UnicodeEncodeError when saving circuit diagrams
+
+**Error message:**
+```
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2500' in position X
+```
+
+**Cause**: Windows uses cp1252 encoding by default, which doesn't support Unicode box-drawing characters in circuit diagrams.
+
+**Solution 1** (Recommended): The scripts have been updated to use UTF-8 encoding automatically. Make sure you're using the latest version.
+
+**Solution 2**: If you still see console output issues, set UTF-8 encoding before running:
+
+**Command Prompt (cmd.exe):**
+```cmd
+chcp 65001
+python frqi_encoding.py
+```
+
+**PowerShell:**
+```powershell
+$env:PYTHONUTF8=1
+python frqi_encoding.py
+```
+
+**Permanent fix** (add to system environment variables):
+- Variable: `PYTHONUTF8`
+- Value: `1`
+
+**Solution 3**: View circuit diagram files in a UTF-8 compatible editor:
+- VS Code (default UTF-8)
+- Notepad++ (set encoding to UTF-8)
+- Windows Notepad (Windows 10+, default UTF-8)
+
+### General Issues
+
 ### Issue: "ModuleNotFoundError: No module named 'braket'"
 
 **Solution**: Install dependencies

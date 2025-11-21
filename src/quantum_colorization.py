@@ -21,6 +21,13 @@ from braket.circuits import Circuit
 from braket.devices import LocalSimulator
 from tqdm import tqdm
 import os
+import sys
+
+try:
+    sys.stdout.reconfigure(encoding='utf-8')
+    sys.stderr.reconfigure(encoding='utf-8')
+except Exception:
+    pass
 
 
 COLOR_PALETTE = {
@@ -202,7 +209,7 @@ def visualize_quantum_circuit_example(output_dir):
     
     os.makedirs(output_dir, exist_ok=True)
     circuit_path = os.path.join(output_dir, 'colorization_circuit.txt')
-    with open(circuit_path, 'w') as f:
+    with open(circuit_path, 'w', encoding='utf-8', newline='\n') as f:
         f.write(f"Example Quantum Colorization Circuit\n")
         f.write(f"Pixel intensity: {example_intensity}\n")
         f.write(f"{'='*60}\n\n")

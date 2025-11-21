@@ -18,6 +18,13 @@ import matplotlib.pyplot as plt
 from braket.circuits import Circuit
 from braket.devices import LocalSimulator
 import os
+import sys
+
+try:
+    sys.stdout.reconfigure(encoding='utf-8')
+    sys.stderr.reconfigure(encoding='utf-8')
+except Exception:
+    pass
 
 
 def load_and_preprocess_image(image_path, target_size=(4, 4)):
@@ -125,7 +132,7 @@ def visualize_circuit(circuit, output_path):
     print(circuit)
     
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
-    with open(output_path, 'w') as f:
+    with open(output_path, 'w', encoding='utf-8', newline='\n') as f:
         f.write(str(circuit))
     print(f"\nCircuit diagram saved to: {output_path}")
 
